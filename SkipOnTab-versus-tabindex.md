@@ -10,8 +10,11 @@ SkipOnTab does *not* rely on setting [`tabindex`](http://www.w3.org/TR/html4/int
 * An element skipped with tabindex cannot be reached by tabbing without
  * Tabbing through the reset of the form (if it has a tabindex just higher than the tabindex of the last focusable element in the form).
  * Tabbing through all the menus (since they are usually at the top, before the form) and links on the page.
+* Even the new HTML5 standard allows for inconsistency across platforms, in favor of adhering to platform conventions. The tab order for an undefined tabindex *or* an unparseable tabindex *or* `tabindex="0"` can change between platforms; the user agent ["should follow platform conventions to determine the element's relative order"](http://dev.w3.org/html5/spec/editing.html#sequential-focus-navigation-and-the-tabindex-attribute). If the tabindex greater than 0, it will always be [tree order](http://dev.w3.org/html5/spec/infrastructure.html#tree-order) though. SkipOnTab (using EmulateTab) always works in the predictable tree order.
 
 Getting and setting tabindex [doesn't act consistently across browsers](http://fluidproject.org/blog/2008/01/09/getting-setting-and-removing-tabindex-values-with-javascript/), but the [Keyboard Accessibility Plugin](http://wiki.fluidproject.org/display/fluid/Keyboard+Accessibility+Plugin+API) should help with that and a lot of other useful things.
+
+Note that the specification for `tabindex` and tabbing navigation changed between [HTML4](http://www.w3.org/TR/html401/interact/forms.html#h-17.11.1) and [HTML5](http://dev.w3.org/html5/spec/editing.html#sequential-focus-navigation-and-the-tabindex-attribute).
 
 ## Drawbacks when using SkipOnTab
 
